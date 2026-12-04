@@ -269,33 +269,154 @@
 
   /* ---------------------------------------------------------------
      5. Event times in the visitor's own time zone
-        <time class="local-time" data-utc="2027-02-20T08:30:00Z">fallback</time>
-        Optional data-show="date" | "time" | "datetime" (default).
-        Melbourne is only where the schedule is set; visitors see local.
+        The schedule is set in Australia/Sydney (Dapto / Wollongong);
+        visitors always see their own local time.
+
+        a) One-off, exact instant:
+           <time class="local-time" data-utc="2027-02-20T08:30:00Z">fallback</time>
+        b) One-off, written as Sydney wall-clock time (no UTC maths by hand):
+           <time class="local-time" data-tz="Australia/Sydney"
+                 data-local-datetime="2027-03-14T19:00">14 Mar 2027, 7pm (Sydney time)</time>
+        c) Weekly recurring class (UTC shifts with daylight saving, so it
+           cannot be stored as one data-utc):
+           <time class="local-time" data-tz="Australia/Sydney" data-weekly="1"
+                 data-local="09:30">Mondays 9:30am (Sydney time)</time>
+           data-weekly: 0 = Sunday … 6 = Saturday. The next occurrence is
+           found in Sydney time and shown in the visitor's zone. When the
+           weekday or time differs, the studio time is added on a second
+           line, e.g. "Sundays · 2:30 pm PST" + "(Mondays 9:30 am Sydney time)".
+        Optional data-show="date" | "time" | "datetime" (default) for a/b.
+        The text inside <time> is the no-JS fallback and always states
+        the studio (Sydney) time.
      --------------------------------------------------------------- */
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function zonedParts(date, tz) {
+    var f = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hourCycle: 'h23', weekday: 'short',
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    });
+    var p = {};
+    f.formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
+    return {
+      y: +p.year, m: +p.month, d: +p.day, h: (+p.hour) % 24, mi: +p.minute,
+      wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday)
+    };
+  }
+  /* minutes the zone is ahead of UTC at a given instant */
+  function zoneOffset(date, tz) {
+    var p = zonedParts(date, tz);
+    var asUTC = Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi);
+    return Math.round((asUTC - Math.floor(date.getTime() / 60000) * 60000) / 60000);
+  }
+  /* wall-clock time in tz -> real instant */
+  function wallToDate(y, m, d, h, mi, tz) {
+    var guess = Date.UTC(y, m - 1, d, h, mi);
+    var off = zoneOffset(new Date(guess), tz);
+    var t = guess - off * 60000;
+    var off2 = zoneOffset(new Date(t), tz);
+    if (off2 !== off) t = guess - off2 * 60000;
+    return new Date(t);
+  }
+  function nextWeekly(wd, hh, mm, tz, now) {
+    var p = zonedParts(now, tz);
+    var add = (wd - p.wd + 7) % 7;
+    for (var k = 0; k < 2; k++) {
+      var day = new Date(Date.UTC(p.y, p.m - 1, p.d + add + 7 * k));
+      var dt = wallToDate(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), hh, mm, tz);
+      if (dt.getTime() > now.getTime()) return dt;
+    }
+    return dt;
+  }
+  function visitorZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
+  }
+  function fmt(d, opts, tz) {
+    var o = Object.assign({}, opts);
+    if (tz) o.timeZone = tz;
+    try { return new Intl.DateTimeFormat(undefined, o).format(d); }
+    catch (e) { delete o.timeZoneName; return new Intl.DateTimeFormat(undefined, o).format(d); }
+  }
+  /* "GMT+11" style labels read badly: swap them for "Sydney time", "Perth time" etc. */
+  function zoneLabel(tz) {
+    var z = tz || visitorZone();
+    var city = z.indexOf('/') > -1 ? z.split('/').pop().replace(/_/g, ' ') : '';
+    return city ? city + ' time' : 'your time';
+  }
+  function zoneName(d, tz) {
+    var name = '';
+    try {
+      var o = { timeZoneName: 'short', hour: 'numeric' };
+      if (tz) o.timeZone = tz;
+      new Intl.DateTimeFormat('en-US', o).formatToParts(d).forEach(function (p) { if (p.type === 'timeZoneName') name = p.value; });
+    } catch (e) { name = ''; }
+    return (!name || /^(GMT|UTC)/.test(name)) ? zoneLabel(tz) : name;
+  }
+  function timeText(d, tz, withZone) {
+    var o = { hour: 'numeric', minute: '2-digit' };
+    var t = tidy(fmt(d, o, tz));
+    return withZone ? t + ' ' + zoneName(d, tz) : t;
+  }
+  function tidy(s) {
+    return s.replace(/ /g, ' ');
+  }
+
   function formatLocalEventTimes(scope) {
-    if (!window.Intl || !Intl.DateTimeFormat) return;
-    $$('time.local-time[data-utc]', scope).forEach(function (el) {
-      var iso = el.getAttribute('data-utc');
-      var d = new Date(iso);
-      if (isNaN(d.getTime())) return;
-      var show = el.getAttribute('data-show') || 'datetime';
-      var dateOpts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
-      var timeOpts = { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
-      var opts = show === 'date' ? dateOpts : show === 'time' ? timeOpts : Object.assign({}, dateOpts, timeOpts);
-      var text;
-      try {
-        text = new Intl.DateTimeFormat(undefined, opts).format(d);
-      } catch (e) {
-        /* very old engines: drop timeZoneName rather than fail */
-        delete opts.timeZoneName;
-        text = new Intl.DateTimeFormat(undefined, opts).format(d);
-      }
+    if (!window.Intl || !Intl.DateTimeFormat || !Intl.DateTimeFormat.prototype.formatToParts) return;
+    var zone = visitorZone();
+    var now = new Date();
+
+    $$('time.local-time', scope).forEach(function (el) {
       if (!el.hasAttribute('data-fallback')) el.setAttribute('data-fallback', el.textContent);
-      el.textContent = text;
-      el.setAttribute('datetime', d.toISOString());
-      var zone = '';
-      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e2) {}
+      var tz = el.getAttribute('data-tz') || 'Australia/Sydney';
+      var d, text;
+      try {
+        if (el.hasAttribute('data-weekly')) {
+          var wd = parseInt(el.getAttribute('data-weekly'), 10);
+          var hm = (el.getAttribute('data-local') || '').split(':');
+          var hh = parseInt(hm[0], 10), mm = parseInt(hm[1] || '0', 10);
+          if (isNaN(wd) || isNaN(hh)) return;
+          d = nextWeekly(wd, hh, mm, tz, now);
+          var local = zonedParts(d, zone || undefined);
+          var studio = zonedParts(d, tz);
+          text = DAYS[local.wd] + 's · ' + timeText(d, undefined, true);
+          el.textContent = text;
+          /* second line with the studio time when the visitor's day/time differs */
+          var shifted = local.wd !== studio.wd || local.h !== studio.h || local.mi !== studio.mi;
+          var note = el.nextElementSibling && el.nextElementSibling.classList.contains('tz-orig') ? el.nextElementSibling : null;
+          if (shifted) {
+            if (!note) {
+              note = doc.createElement('small');
+              note.className = 'tz-orig';
+              el.parentNode.insertBefore(note, el.nextSibling);
+            }
+            note.textContent = '(' + DAYS[studio.wd] + 's ' + timeText(d, tz, false) + ' Sydney time)';
+          } else if (note) {
+            note.parentNode.removeChild(note);
+          }
+          el.setAttribute('data-next', d.toISOString());
+          el.setAttribute('datetime', DAYS[studio.wd].slice(0, 3) + ' ' + ('0' + hh).slice(-2) + ':' + ('0' + mm).slice(-2));
+        } else {
+          if (el.hasAttribute('data-utc')) {
+            d = new Date(el.getAttribute('data-utc'));
+          } else if (el.hasAttribute('data-local-datetime')) {
+            var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(el.getAttribute('data-local-datetime'));
+            if (!m) return;
+            d = wallToDate(+m[1], +m[2], +m[3], +m[4], +m[5], tz);
+          } else {
+            return;
+          }
+          if (isNaN(d.getTime())) return;
+          var show = el.getAttribute('data-show') || 'datetime';
+          var dateOpts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+          var timeOpts = { hour: 'numeric', minute: '2-digit' };
+          var opts = show === 'date' ? dateOpts : show === 'time' ? timeOpts : Object.assign({}, dateOpts, timeOpts);
+          el.textContent = (show === 'date' ? fmt(d, opts) : fmt(d, opts) + ' ' + zoneName(d)) + ''.replace(/ /g, ' ');
+          el.setAttribute('datetime', d.toISOString());
+        }
+      } catch (err) {
+        return; /* leave the studio-time fallback text in place */
+      }
       el.title = 'Shown in your local time' + (zone ? ' (' + zone + ')' : '');
       el.classList.add('is-local');
     });
@@ -310,6 +431,15 @@
         </div>
      --------------------------------------------------------------- */
   function initForms() {
+    /* links such as /contact/?interest=breathwork pre-select the matching option */
+    var want = /[?&]interest=([\w-]+)/.exec(window.location.search);
+    if (want) {
+      $$('select[name="interest"]').forEach(function (sel) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === want[1]) { sel.selectedIndex = i; break; }
+        }
+      });
+    }
     $$('form[data-form]').forEach(function (form) {
       on(form, 'submit', function (e) {
         e.preventDefault();
