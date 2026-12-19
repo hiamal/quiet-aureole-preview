@@ -31,12 +31,121 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Book an intro chat — AI Marketing Team",
-  "description": "Book a 30-minute intro chat with Amal on Zoom to talk through your business and see whether the AI Marketing Team is a fit.",
-  "url": "https://aimarketing.team/book/",
-  "inLanguage": "en-AU"
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://aimarketing.team/#org",
+   "name": "AI Marketing Team",
+   "url": "https://aimarketing.team/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://aimarketing.team/apple-touch-icon.png",
+    "width": 180,
+    "height": 180
+   },
+   "image": "https://aimarketing.team/img/og-image.png",
+   "description": "A done-for-you AI marketing team for coaches, consultants, course creators and small business owners: seven AI team members (strategist, copywriter, video copywriter, publisher, SEO and AEO, conversations and DMs, analyst) set up around the client's business and handed over ready to run.",
+   "founder": {
+    "@id": "https://aimarketing.team/#amal"
+   },
+   "parentOrganization": {
+    "@id": "https://coachstech.com/#org"
+   },
+   "areaServed": "Worldwide",
+   "knowsAbout": [
+    "AI marketing",
+    "AI agents for marketing",
+    "social media marketing",
+    "content marketing",
+    "search engine optimisation",
+    "answer engine optimisation",
+    "marketing for coaches"
+   ],
+   "sameAs": [
+    "https://coachstech.com/"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://coachstech.com/#org",
+   "name": "Coach’s Tech",
+   "url": "https://coachstech.com/",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Melbourne",
+    "addressRegion": "VIC",
+    "addressCountry": "AU"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://aimarketing.team/#amal",
+   "name": "Amal J",
+   "alternateName": "The AI Guy",
+   "jobTitle": "Founder",
+   "worksFor": {
+    "@id": "https://coachstech.com/#org"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Melbourne",
+    "addressRegion": "VIC",
+    "addressCountry": "AU"
+   },
+   "knowsAbout": [
+    "AI marketing",
+    "AI agents",
+    "marketing automation"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://aimarketing.team/#website",
+   "url": "https://aimarketing.team/",
+   "name": "AI Marketing Team",
+   "inLanguage": "en-AU",
+   "publisher": {
+    "@id": "https://aimarketing.team/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://aimarketing.team/book/#webpage",
+   "url": "https://aimarketing.team/book/",
+   "name": "Book an intro chat — AI Marketing Team",
+   "description": "Book a 30-minute intro chat with Amal on Zoom to talk through your business and see whether the AI Marketing Team is a fit.",
+   "inLanguage": "en-AU",
+   "isPartOf": {
+    "@id": "https://aimarketing.team/#website"
+   },
+   "about": {
+    "@id": "https://aimarketing.team/#org"
+   },
+   "primaryImageOfPage": "https://aimarketing.team/img/og-image.png",
+   "breadcrumb": {
+    "@id": "https://aimarketing.team/book/#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aimarketing.team/book/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aimarketing.team/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book an intro chat",
+     "item": "https://aimarketing.team/book/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <script>document.documentElement.classList.add('js')</script>
