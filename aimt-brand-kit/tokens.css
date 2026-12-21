@@ -1,0 +1,203 @@
+/* AI Marketing Team brand kit v3: design tokens ("Atelier, engineered")
+   Source: live https://aimarketing.team/assets/brand.css, 19 Dec 2026 redesign.
+
+   Names: every live token keeps its name with an --aimt- prefix (live --au is --aimt-au here),
+   so importing this file never overrides a live page.
+   Values: exact live values unless a comment says "live: ..." (the live value that this kit changed)
+   or "kit" (added by this kit, not in the live CSS).
+   Readability rule: nothing below 14px (.875rem). Body 17px. Small and UI text 15 to 16px.
+   Ratios are WCAG 2 contrast on --aimt-bk (#070605) unless another ground is named. */
+
+:root{
+  color-scheme:dark;
+
+  /* ---------- Backgrounds and surfaces ---------- */
+  --aimt-bk:#070605;    /* rgb(7, 6, 5)     page ground; theme-color; the ground for the gold mark */
+  --aimt-bk1:#0B0A08;   /* rgb(11, 10, 8)   raised ground: strips, compare blocks, form fields */
+  --aimt-bk2:#110F0C;   /* rgb(17, 15, 12)  surface: cards, focused fields */
+  --aimt-bk3:#17140F;   /* rgb(23, 20, 15)  high surface: featured card, buy card, popovers */
+  --aimt-bk4:#201B14;   /* rgb(32, 27, 20)  highest surface; also the text colour on light email */
+  --aimt-bk-foot:#050403;               /* rgb(5, 4, 3)            footer fade end */
+  --aimt-hdr-bg:rgba(7,6,5,.72);        /* scrolled header, with blur(18px) saturate(140%) */
+  --aimt-float-bg:rgba(17,15,12,.96);   /* menus (live buy bar uses .92) */
+
+  /* ---------- Gold ---------- */
+  --aimt-au:#D9B56B;    /* rgb(217, 181, 107)  primary gold: kickers, icons, focus ring, solid fill.  AAA 10.39:1 */
+  --aimt-au2:#F3E2B0;   /* rgb(243, 226, 176)  pale gold: italic accents, links, ghost labels.         AAA 15.73:1 */
+  --aimt-au3:#8F6B2E;   /* rgb(143, 107, 46)   deep gold: hairlines and rings, never text on dark.     4.16:1 */
+  --aimt-au4:#B8924A;   /* rgb(184, 146, 74)   mid gold: gradient start, chart fills.                  AA 6.99:1 */
+  --aimt-au-glow:rgba(217,181,107,.16); /* ambient glow behind featured surfaces */
+  --aimt-on-gold:#120E06;               /* rgb(18, 14, 6)  label on a gold button. 9.87:1 on --aimt-au, 7.37 to 13.65:1 across --aimt-btn */
+
+  /* ---------- Text ---------- */
+  --aimt-ink:#F6EEDB;   /* rgb(246, 238, 219)  headings, field text, wordmark.   AAA 17.52:1 */
+  --aimt-tx:#E4D9C0;    /* rgb(228, 217, 192)  body copy.                        AAA 14.45:1 */
+  --aimt-mu:#B9AC8E;    /* rgb(185, 172, 142)  secondary copy, leads, captions.  AAA 9.02:1 */
+  --aimt-mu2:#8C8170;   /* rgb(140, 129, 112)  quiet meta and legal.             AA 5.29:1 (4.80 on bk3; 4.47 on bk4, so do not use it there) */
+  --aimt-placeholder:#8C8170;           /* live: #6F6657, 3.50:1 on bk1 and below AA. Kit uses mu2, 5.17:1 */
+
+  /* ---------- Status ---------- */
+  --aimt-ok:#7BC49A;    /* rgb(123, 196, 154)  success and "included" dots only. AAA 9.84:1 */
+  --aimt-err:#E58A7A;   /* rgb(229, 138, 122)  form errors only.                 AAA 7.95:1 */
+
+  /* ---------- Lines ---------- */
+  --aimt-line:rgba(243,226,176,.10);    /* default 1px border and divider */
+  --aimt-line2:rgba(243,226,176,.16);   /* stronger border: hover, fields, menus */
+  --aimt-hair:rgba(217,181,107,.32);    /* gold hairline: ghost button, icon tile */
+
+  /* ---------- Semantic roles (kit aliases) ---------- */
+  --aimt-bg:var(--aimt-bk);
+  --aimt-surface:var(--aimt-bk2);
+  --aimt-surface-high:var(--aimt-bk3);
+  --aimt-field-bg:var(--aimt-bk1);
+  --aimt-primary:var(--aimt-au);
+  --aimt-accent:var(--aimt-au2);
+  --aimt-text:var(--aimt-tx);
+  --aimt-heading:var(--aimt-ink);
+  --aimt-text-muted:var(--aimt-mu);
+  --aimt-text-quiet:var(--aimt-mu2);
+  --aimt-border:var(--aimt-line);
+  --aimt-border-strong:var(--aimt-line2);
+  --aimt-focus:var(--aimt-au);
+
+  /* ---------- Gradients (web only; email uses solid #D9B56B) ---------- */
+  --aimt-foil:linear-gradient(100deg,#B8924A 0%,#F3E2B0 38%,#D9B56B 60%,#9E7A3A 100%);   /* one headline phrase per page */
+  --aimt-btn:linear-gradient(180deg,#F0D79A 0%,#D9B56B 48%,#C29A52 100%);                 /* primary button */
+  --aimt-glass:linear-gradient(180deg,rgba(243,226,176,.055),rgba(243,226,176,.015));     /* card sheen, layered over bk2 */
+  --aimt-hero-glow:radial-gradient(60% 50% at 70% 30%,rgba(217,181,107,.14),transparent 60%),radial-gradient(40% 40% at 10% 0%,rgba(143,107,46,.16),transparent 70%);
+  --aimt-buy-bg:radial-gradient(100% 60% at 50% 0%,rgba(217,181,107,.18),transparent 65%),linear-gradient(180deg,#17140F,#0B0A08);
+  --aimt-feat-bg:radial-gradient(90% 60% at 50% 0%,rgba(217,181,107,.16),transparent 70%);           /* over bk3 */
+  --aimt-note-bg:radial-gradient(70% 120% at 0% 0%,rgba(217,181,107,.10),transparent 60%);           /* over bk1 */
+  --aimt-glow-border:linear-gradient(160deg,rgba(243,226,176,.55),rgba(217,181,107,.08) 40%,rgba(217,181,107,.35));
+  --aimt-rule:linear-gradient(90deg,transparent,rgba(243,226,176,.16),transparent);                 /* section rule */
+
+  /* ---------- Font families ---------- */
+  --aimt-serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;                    /* headlines, prices, quotes */
+  --aimt-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;           /* everything functional */
+  --aimt-caps:"Cinzel","Cormorant Garamond",Georgia,serif;                                          /* wordmark and seal only */
+  --aimt-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;                                 /* kit: code only */
+  --aimt-font-features:"cv11","ss01","ss03";                                                        /* Inter alternates on body */
+
+  /* ---------- Weights ---------- */
+  --aimt-fw-light:300;    /* display, h1, h2, prices, big quotes */
+  --aimt-fw-regular:400;  /* body, FAQ questions */
+  --aimt-fw-medium:500;   /* h3, nav, eyebrow, wordmark */
+  --aimt-fw-semi:600;     /* buttons, kickers, tags, labels, h4 */
+
+  /* ---------- Type scale: headings and running text ---------- */
+  --aimt-fs-display:clamp(3rem,1.7rem + 4.6vw,6.1rem);   /* 48 to 97.6px, hero h1 */
+  --aimt-fs-h1:clamp(2.7rem,1.7rem + 4.4vw,5.6rem);      /* 43.2 to 89.6px */
+  --aimt-fs-h2:clamp(2.2rem,1.5rem + 2.9vw,4.1rem);      /* 35.2 to 65.6px */
+  --aimt-fs-h3:clamp(1.45rem,1.2rem + .8vw,1.9rem);      /* 23.2 to 30.4px */
+  --aimt-fs-h4:.9375rem;                                 /* 15px, Inter 600 */
+  --aimt-fs-quote:clamp(1.8rem,1.2rem + 2.2vw,3.1rem);   /* honest note */
+  --aimt-fs-faq:clamp(1.2rem,1.1rem + .4vw,1.45rem);     /* FAQ question */
+  --aimt-fs-lead:clamp(1.08rem,1rem + .35vw,1.3rem);     /* 17.3 to 20.8px */
+  --aimt-fs-body:1.0625rem;                              /* 17px */
+  --aimt-fs-sm:.9375rem;                                 /* 15px */
+  --aimt-fs-xs:.875rem;                                  /* 14px, the floor. live: .78rem (12.5px) */
+
+  /* ---------- Type scale: components ---------- */
+  --aimt-fs-wordmark:1.02rem;       /* 16.3px; .9rem (14.4px) at 480px and below */
+  --aimt-fs-kicker:.875rem;         /* live: .78rem */
+  --aimt-fs-eyebrow:.9375rem;       /* live: .82rem */
+  --aimt-fs-eyebrow-badge:.875rem;  /* live: .72rem */
+  --aimt-fs-tag:.875rem;            /* live: .72rem (orbit and panel tags .64rem) */
+  --aimt-fs-btn:.95rem;             /* 15.2px */
+  --aimt-fs-btn-lg:1rem;            /* 16px */
+  --aimt-fs-btn-sm:.9375rem;        /* live: .86rem */
+  --aimt-fs-nav:.9375rem;           /* live: .9rem */
+  --aimt-fs-menu-title:.9375rem;    /* live: .92rem */
+  --aimt-fs-menu-desc:.875rem;      /* live: .8rem */
+  --aimt-fs-label:.9375rem;         /* field label. live: .86rem */
+  --aimt-fs-input:1rem;             /* 16px, which also stops iOS zoom */
+  --aimt-fs-hint:.875rem;           /* live: .82rem hint, .84rem error */
+  --aimt-fs-fine:.875rem;           /* live: .85rem price fine print, .82rem footer base */
+  --aimt-fs-role:.875rem;           /* seat label. live: .72rem */
+  --aimt-fs-orbit:.875rem;          /* live: .8rem, and .68rem on mobile */
+  --aimt-fs-orbit-chip:.875rem;     /* live: .78rem */
+  --aimt-fs-seal:.875rem;           /* live: .68rem */
+  --aimt-fs-price:clamp(3.4rem,2.6rem + 3vw,5.4rem);     /* 54.4 to 86.4px */
+  --aimt-fs-price-sm:2.6rem;        /* 41.6px, plan cards */
+  --aimt-fs-price-cur:.9375rem;     /* "US$". live: .78rem */
+  --aimt-fs-price-code:.875rem;     /* "USD". live: .72rem */
+
+  /* ---------- Line height ---------- */
+  --aimt-lh-display:.96;
+  --aimt-lh-heading:1.02;
+  --aimt-lh-h3:1.15;
+  --aimt-lh-quote:1.12;
+  --aimt-lh-ui:1.3;
+  --aimt-lh-lead:1.6;
+  --aimt-lh-body:1.65;
+
+  /* ---------- Tracking ---------- */
+  --aimt-ls-display:-.025em;
+  --aimt-ls-heading:-.015em;
+  --aimt-ls-h3:-.005em;
+  --aimt-ls-price:-.03em;
+  --aimt-ls-btn:.01em;
+  --aimt-ls-tag:.06em;
+  --aimt-ls-wordmark:.14em;
+  --aimt-ls-role:.18em;
+  --aimt-ls-kicker:.22em;
+
+  /* ---------- Space ---------- */
+  --aimt-s1:4px;  --aimt-s2:8px;  --aimt-s3:12px; --aimt-s4:16px; --aimt-s5:24px;
+  --aimt-s6:32px; --aimt-s7:48px; --aimt-s8:64px; --aimt-s9:96px; --aimt-s10:128px;
+  --aimt-section:clamp(72px,6vw + 44px,168px);
+  --aimt-card-pad:clamp(24px,2.6vw,36px);
+
+  /* ---------- Container and grid ---------- */
+  --aimt-wrap:1240px;          /* content width, plus a gutter each side */
+  --aimt-narrow:860px;
+  --aimt-measure:640px;        /* longest line for leads */
+  --aimt-gut:clamp(20px,4vw,48px);
+  --aimt-gap:16px;             /* card grids: seats, plans, panels */
+  --aimt-gap-lg:24px;          /* .grid */
+  --aimt-hdr-h:76px;
+  /* Breakpoints (custom properties do not work in media queries): 1080 nav to drawer, 980 grids drop, 820 compare/steps/buy bar, 640 one column, 480 small phone */
+
+  /* ---------- Shape ---------- */
+  --aimt-r1:8px;     /* skip link, small bits */
+  --aimt-r2:14px;    /* fields, menu rows, inner panels */
+  --aimt-r3:22px;    /* cards, menus */
+  --aimt-r4:32px;    /* large blocks: note, buy card, CTA band */
+  --aimt-pill:999px; /* buttons, tags, eyebrow, nav items */
+  --aimt-r-icon:12px;/* 44px icon tile */
+
+  /* ---------- Borders ---------- */
+  --aimt-b1:1px solid var(--aimt-line);
+  --aimt-b2:1px solid var(--aimt-line2);
+  --aimt-b-gold:1px solid var(--aimt-hair);
+
+  /* ---------- Shadows ---------- */
+  --aimt-sh1:0 1px 0 rgba(243,226,176,.06) inset,0 10px 30px -12px rgba(0,0,0,.7);   /* cards */
+  --aimt-sh2:0 1px 0 rgba(243,226,176,.08) inset,0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(243,226,176,.06);   /* floating: menus, buy card */
+  --aimt-sh-gold:0 10px 40px -10px rgba(217,181,107,.45),0 1px 0 rgba(255,255,255,.35) inset;   /* primary button */
+  --aimt-sh-gold-hover:0 16px 50px -12px rgba(217,181,107,.6),0 1px 0 rgba(255,255,255,.4) inset;
+  --aimt-sh-field-focus:0 0 0 4px rgba(217,181,107,.15);
+
+  /* ---------- Buttons and controls ---------- */
+  --aimt-btn-h:52px;     --aimt-btn-px:26px;
+  --aimt-btn-h-lg:60px;  --aimt-btn-px-lg:32px;
+  --aimt-btn-h-sm:44px;  --aimt-btn-px-sm:18px;   /* live: 40px high. 44px touch target */
+  --aimt-field-h:52px;
+  --aimt-tag-h:30px;                              /* live: 26px, raised to hold 14px text */
+
+  /* ---------- Motion ---------- */
+  --aimt-ease:cubic-bezier(.2,.7,.1,1);
+  --aimt-dur:.7s;          /* reveal: fade plus 22px rise, 80ms stagger */
+  --aimt-dur-fast:.2s;     /* colour changes */
+  --aimt-dur-ui:.25s;      /* button and arrow movement */
+  --aimt-dur-card:.4s;     /* card lift, 4px */
+  --aimt-dur-sheen:1.1s;   /* one sheen on primary hover */
+  --aimt-dur-orbit:40s;    /* inner orbit ring; outer ring 120s */
+}
+
+@media (max-width:480px){
+  :root{--aimt-fs-wordmark:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--aimt-dur:0s;--aimt-dur-fast:0s;--aimt-dur-ui:0s;--aimt-dur-card:0s;--aimt-dur-sheen:0s;--aimt-dur-orbit:0s}
+}
