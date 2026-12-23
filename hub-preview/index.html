@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Marketing Team | Amal J, The AI Guy</title>
+<meta name="description" content="Home preview">
+<meta name="theme-color" content="#070605">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://aimarketing.team/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Marketing Team">
+<meta property="og:title" content="AI Marketing Team | Amal J, The AI Guy">
+<meta property="og:description" content="Home preview">
+<meta property="og:url" content="https://aimarketing.team/">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://aimarketing.team/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/2fed1d1b2e.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/brand.css">
+<style>
+.pv-bar{position:sticky;top:0;z-index:200;background:#3a2a0c;color:#f3e2b0;font:600 .8rem/1.4 var(--sans);text-align:center;padding:8px 16px;border-bottom:1px solid rgba(217,181,107,.4)}
+.confirm{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(217,90,60,.18);color:#f0a58f;font:600 .68rem/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.photo-slot{display:grid;place-items:center;aspect-ratio:4/5;border-radius:var(--r4);border:1px dashed var(--line2);background:radial-gradient(70% 70% at 50% 30%,rgba(217,181,107,.12),transparent),var(--bk1);color:var(--mu);text-align:center;padding:24px;font-size:var(--fs-sm)}
+.photo-slot b{display:block;font:italic 400 1.6rem/1.2 var(--serif);color:var(--au);margin-bottom:8px}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.prose{max-width:720px}
+.prose p,.prose li{color:var(--tx);line-height:1.75;font-size:var(--fs-body)}
+.prose p{margin:0 0 1.1em}
+.prose h2{margin:1.6em 0 .5em;font-size:clamp(1.7rem,3vw,2.2rem)}
+.prose h3{margin:1.4em 0 .4em;font-size:1.35rem}
+.prose ul,.prose ol{padding-left:1.2em;margin:0 0 1.2em}
+.prose li{margin:.35em 0}
+.prose a{color:var(--au2)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px;background:var(--bk1)}
+.facts b{display:block;font:italic 400 1.5rem/1.1 var(--serif);color:var(--au)}
+.facts span{color:var(--mu);font-size:var(--fs-sm)}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.progs{grid-template-columns:1fr}}
+.prog{display:flex;flex-direction:column;gap:12px}
+.prog .meta{display:flex;gap:8px;flex-wrap:wrap}
+.prog .who{color:var(--mu2);font-size:var(--fs-sm);margin:0}
+.prog .go{margin-top:auto;padding-top:8px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.posts{grid-template-columns:1fr}}
+.post-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.post-card .date{color:var(--mu2);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase}
+.byline{display:flex;gap:12px;align-items:center;color:var(--mu);font-size:var(--fs-sm);margin:18px 0 36px}
+.byline i{width:36px;height:36px;border-radius:50%;background:var(--bk3);box-shadow:inset 0 0 0 1px var(--line2);display:inline-block}
+.page-hero{padding:clamp(120px,14vw,180px) 0 clamp(32px,5vw,64px)}
+.page-hero h1{max-width:900px}
+.page-hero .lead{max-width:720px}
+
+.explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,72px)}
+@media (max-width:900px){.explain{grid-template-columns:1fr}}
+.explain-item h3{font-size:1.45rem;margin-bottom:12px}
+.explain-item p{color:var(--mu);margin:0;line-height:1.7}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.work{grid-template-columns:1fr}}
+.panel{border-radius:var(--r3);background:var(--bk1);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.panel .chrome{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font:600 .78rem/1 var(--sans);color:var(--mu);letter-spacing:.02em}
+.panel .chrome i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.panel .chrome .tag{margin-left:auto;height:22px;font-size:.64rem}
+.panel .screen{padding:22px 18px;display:grid;gap:10px;min-height:230px;align-content:start;background:radial-gradient(80% 60% at 50% 0%,rgba(217,181,107,.06),transparent)}
+.panel .cap{padding:20px 22px 24px;border-top:1px solid var(--line)}
+.panel .cap h3{font-size:1.35rem;margin-bottom:6px}
+.panel .cap p{color:var(--mu);margin:0;font-size:var(--fs-sm)}
+.bub{max-width:82%;padding:10px 14px;border-radius:16px;font-size:.88rem;line-height:1.4}
+.bub.in{background:var(--bk3);color:var(--tx);border-bottom-left-radius:4px}
+.bub.out{margin-left:auto;background:linear-gradient(180deg,#3A2F1C,#2A2214);color:var(--ink);border-bottom-right-radius:4px;box-shadow:inset 0 0 0 1px rgba(217,181,107,.3)}
+.ready{display:inline-flex;align-items:center;gap:6px;font:600 .72rem/1 var(--sans);color:var(--ok);margin-left:auto}
+.sr-box{border-radius:12px;background:var(--bk3);padding:12px 14px;font-size:.84rem;color:var(--mu);box-shadow:inset 0 0 0 1px var(--line)}
+.sr-box b{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--au)}
+.sr-line{height:8px;border-radius:4px;background:rgba(243,226,176,.1);margin-top:7px}
+.sr-line.gold{background:linear-gradient(90deg,rgba(217,181,107,.6),rgba(217,181,107,.15))}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:6px 4px 0;border-bottom:1px solid var(--line2)}
+.bars span{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,rgba(243,226,176,.35),rgba(217,181,107,.06))}
+.bars span.hi{background:linear-gradient(180deg,#F3E2B0,#B8924A)}
+.rep{font-size:.84rem;color:var(--tx);line-height:1.45}
+.rep b{color:var(--au2);font-weight:600}
+.disclaim{margin-top:20px;font-size:.85rem;color:var(--mu2);text-align:center}
+.who{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+@media (max-width:820px){.who{grid-template-columns:1fr}}
+.who .card h3{margin:6px 0 22px}
+.alt{margin-top:28px;text-align:center;color:var(--mu);font-size:var(--fs-sm)}
+.hero .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+
+</style>
+</head>
+<body>
+<div class="pv-bar">Preview for Amal only. Hidden from search and not linked from the live site. Items marked “to confirm” need your OK.</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="/hub-preview/" aria-label="AI Marketing Team, home"><img src="/assets/img/mark.svg" alt="" width="30" height="30">AI Marketing Team</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/hub-preview/about/">About Amal</a>
+      <a href="/hub-preview/programs/">Programs</a>
+      <a href="/">AI Marketing Team</a>
+      <a href="/hub-preview/blog/">Blog</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost btn-sm" href="/book/">Book a call</a>
+      <a class="btn btn-gold btn-sm" href="/apply/">Apply</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="drawer-close" type="button" aria-label="Close menu">×</button>
+  <a href="/hub-preview/">Home</a>
+  <a href="/hub-preview/about/">About Amal</a>
+  <a href="/hub-preview/programs/">Programs</a>
+  <a href="/">AI Marketing Team</a>
+  <a href="/hub-preview/blog/">Blog</a>
+  <a class="btn btn-gold btn-lg" href="/apply/">Apply</a>
+  <a class="btn btn-ghost btn-lg" href="/book/">Book a call</a>
+</div>
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rv"><b>Done for you</b> The AI Marketing Team</p>
+        <h1 class="rv d1">The marketing department you never had to <em class="foil">hire.</em></h1>
+        <p class="lead rv d2">We set up your entire AI marketing team (strategist, writers, publisher, search specialist, conversation handler and analyst) and hand it over ready to run. You don’t build it. You just use it.</p>
+        <div class="ctas rv d3">
+          <a class="btn btn-gold btn-lg" href="/apply/">Apply <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="/book/">Book a call <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+        <div class="trust rv d3">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Built around your voice</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Handed over set up</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> No technical skills needed</span>
+        </div>
+      </div>
+      <div class="rv d2"><div class="orbit" role="img" aria-label="Illustration: the seven AI team members arranged around one dial"><div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="core"></div><div class="node on" style="--a:0deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6" /></svg></i><span>Strategist</span></div><div class="node on" style="--a:51deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg></i><span>Copywriter</span></div><div class="node on" style="--a:103deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></i><span><span class="lf">Video copywriter</span><span class="ls">Video</span></span></div><div class="node on" style="--a:154deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></i><span>Publisher</span></div><div class="node on" style="--a:206deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><span>SEO & AEO</span></div><div class="node on" style="--a:257deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg></i><span><span class="lf">Conversations & DMs</span><span class="ls">DMs</span></span></div><div class="node on" style="--a:309deg"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></i><span>Analyst</span></div><div class="chip c1"><b>Seven seats. One brief.</b>Set up around your business.</div></div></div>
+    </div>
+  </section>
+
+
+  <section class="section rule" id="meet">
+    <div class="wrap about-grid">
+      <div class="photo-slot"><div><b>Your photo</b>Headshot or teaching shot goes here.</div></div>
+      <div>
+        <p class="kicker">Meet Amal</p>
+        <h2>Built by <em>The AI Guy.</em></h2>
+        <p class="lead" style="margin-top:20px">I’m Amal J. After 15 years in software quality and test automation, I now build AI systems for coaches, consultants and course creators, from free workshops to a done-for-you AI marketing team.</p>
+        <div class="ctas" style="margin-top:28px"><a class="btn btn-ghost" href="/hub-preview/about/">My story <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/hub-preview/programs/">All programs <span class="ar" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="promise">
+    <div class="wrap">
+      <div class="head rv"><p class="kicker">The promise</p><h2>Marketing is a job. <em>You already have one.</em></h2></div>
+      <div class="vs rv d1">
+        <div><p class="lbl">Doing it alone</p><h3>Marketing becomes the job on top of your job.</h3>
+          <ul class="list x"><li>Posts go out late, or not at all</li><li>Messages wait for a reply</li><li>Hiring a team is slow and costly</li><li>Learning every AI tool is another job</li></ul></div>
+        <div class="after"><p class="lbl">With the team handed over</p><h3>One AI marketing team, built for your business, already set up.</h3>
+          <ul class="list"><li>You don’t build it</li><li>You don’t wire it together</li><li>You brief it, review it and use it</li><li>You stay focused on clients</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="team">
+    <div class="wrap">
+      <div class="head rv"><p class="kicker">What’s included</p><h2>Seven AI team members, <em>one brief.</em></h2><p>Each is an AI team member with a clear job. Together they work as one team, set up around your business.</p></div>
+      <div class="seats">
+        <article class="card seat lift rv">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6" /></svg></span><span class="role">I · 01</span></div>
+          <h3>Strategist</h3>
+          <p>Turns your offer and audience into a plan: what to say, to whom, and where. Briefs the rest of the team.</p>
+        </article>
+        <article class="card seat lift rv d1">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg></span><span class="role">II · 02</span></div>
+          <h3>Copywriter</h3>
+          <p>Writes posts, emails, ads and page copy in your voice, from the strategist’s brief.</p>
+        </article>
+        <article class="card seat lift rv d2">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="role">III · 03</span></div>
+          <h3>Video copywriter</h3>
+          <p>Scripts short-form video: the hook, the beats, the captions and the call to action.</p>
+        </article>
+        <article class="card seat lift rv wide">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span><span class="role">IV · 04</span></div>
+          <h3>Publisher</h3>
+          <p>Formats finished content for each channel you use and gets it out on schedule.</p>
+        </article>
+        <article class="card seat lift rv d1 wide">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="role">V · 05</span></div>
+          <h3>SEO & AEO</h3>
+          <p>Shapes your content so search engines and AI answer engines can find it and understand it.</p>
+        </article>
+        <article class="card seat lift rv d2">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="role">VI · 06</span></div>
+          <h3>Conversations & DMs</h3>
+          <p>Picks up comments and direct messages, answers the common questions, and points warm leads to your next step.</p>
+        </article>
+        <article class="card seat lift rv">
+          <div class="top"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></span><span class="role">VII · 07</span></div>
+          <h3>Analyst</h3>
+          <p>Watches what’s landing, reports in plain English, and tells the strategist what to do next.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="work">
+    <div class="wrap">
+      <div class="head center rv"><p class="kicker">The team at work</p><h2>Three seats, <em>already busy.</em></h2></div>
+      <div class="work">
+        <article class="panel rv">
+          <div class="chrome"><i></i>Conversations &amp; DMs<span class="tag">Inbox</span></div>
+          <div class="screen" aria-hidden="true">
+            <div class="bub in">Quick question about working together</div>
+            <div class="bub out">Happy to help — here’s the next step.</div>
+            <div class="bub in">Great, thanks!</div>
+            <span class="ready"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> A reply, ready to send</span>
+          </div>
+          <div class="cap"><h3>Conversations &amp; DMs</h3><p>Picks up comments and direct messages, answers the common questions, and points warm leads to your next step.</p></div>
+        </article>
+        <article class="panel rv d1">
+          <div class="chrome"><i></i>SEO &amp; AEO<span class="tag">Found</span></div>
+          <div class="screen" aria-hidden="true">
+            <div class="sr-box"><b>AI answer</b><div class="sr-line gold" style="width:92%"></div><div class="sr-line" style="width:78%"></div><div class="sr-line" style="width:64%"></div></div>
+            <div class="sr-box"><b>Search</b><div class="sr-line gold" style="width:70%"></div><div class="sr-line" style="width:88%"></div></div>
+            <span class="ready">Found by search and by AI</span>
+          </div>
+          <div class="cap"><h3>SEO &amp; AEO</h3><p>Shapes your content so search engines and AI answer engines can find it and understand it.</p></div>
+        </article>
+        <article class="panel rv d2">
+          <div class="chrome"><i></i>Analyst<span class="tag">Report</span></div>
+          <div class="screen" aria-hidden="true">
+            <div class="bars"><span style="height:34%"></span><span style="height:52%"></span><span style="height:41%"></span><span style="height:66%"></span><span class="hi" style="height:88%"></span><span style="height:58%"></span></div>
+            <p class="rep"><b>Plain-English report.</b> What to do next, in plain English.</p>
+          </div>
+          <div class="cap"><h3>Analyst</h3><p>Watches what’s landing, reports in plain English, and tells the strategist what to do next.</p></div>
+        </article>
+      </div>
+      <p class="disclaim">These panels are illustrative. They show the kind of work each seat does — not a live product screen.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="note rv"><p class="kicker">An honest note</p><p class="q">This isn’t a button that runs your business while you’re away.</p><p>It’s a team that works for you, in your voice, on your offer. You stay the owner of the business and the decisions.</p><img class="mark" src="/assets/img/mark.svg" alt="" width="32" height="32"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="head rv"><p class="kicker">How it works</p><h2>We build it. We hand it over. <em>You use it.</em></h2></div>
+      <div class="steps">
+        <div class="step rv"><div class="dot">I</div><h3>We build it</h3><p>We set up the whole team around your offer, audience and voice: the roles, the tools and the links between them.</p></div>
+        <div class="step rv d1"><div class="dot">II</div><h3>We hand it over</h3><p>You receive a team that’s fully set up and walked through with you. Nothing half-built to finish.</p></div>
+        <div class="step rv d2"><div class="dot">III</div><h3>You use it</h3><p>Brief the team, look over what it makes, and get back to serving your clients.</p></div>
+      </div>
+      <p class="alt rv">The point of “done for you” is simple: the setup is our job, the using is yours.</p>
+    </div>
+  </section>
+
+  <section class="section rule" id="who">
+    <div class="wrap">
+      <div class="head rv"><p class="kicker">Who it’s for</p><h2>For people who <em>sell expertise.</em></h2></div>
+      <div class="who">
+        <div class="card glow rv"><p class="kicker">It’s for</p><h3>Owners who’d rather be serving clients than posting.</h3>
+          <ul class="list"><li>Coaches with an offer and no time to market it</li><li>Consultants who win clients by showing up consistently</li><li>Course creators who want content and conversations handled</li><li>Small business owners who’d rather not become marketers</li></ul></div>
+        <div class="card rv d1"><p class="kicker">It’s not for</p><h3>Anyone after a shortcut.</h3>
+          <ul class="list x"><li>Anyone wanting a push-button business with zero involvement</li><li>Anyone looking for a guaranteed result</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="ways">
+    <div class="wrap">
+      <div class="head center rv"><p class="kicker">Three ways in</p><h2>Choose <em>how close.</em></h2><p>Start with five live days, hand over your social media, or have the whole team built for you.</p></div>
+      <div class="plans">
+        <article class="card plan lift rv">
+          <div class="meta"><span class="tag">A · Start here</span></div>
+          <h3>AI Marketing Team Challenge</h3>
+          <div class="price price-sm"><span class="cur">US$</span><span class="amt">47</span><span class="code">USD</span></div>
+          <p class="muted">Five live days on Zoom to meet the team and put it to work on your own business.</p>
+          <a class="btn btn-ghost btn-block" href="/challenge/">Join the challenge <span class="ar" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card plan lift rv d1">
+          <div class="meta"><span class="tag">B · Focused</span></div>
+          <h3>DFY Social Media AI Marketing Team</h3>
+          <div class="price price-sm"><span class="cur">US$</span><span class="amt">497</span><span class="code">USD</span></div>
+          <p class="muted">We set up your social media AI team and hand it over ready to run.</p>
+          <a class="btn btn-ghost btn-block" href="/dfy-social/">Get the social team <span class="ar" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card plan feat glow lift rv d2">
+          <div class="meta"><span class="tag">C · Flagship</span></div>
+          <h3>DFY Complete AI Marketing Team</h3>
+          <div class="price price-sm"><span class="cur">US$</span><span class="amt">2,997</span><span class="code">USD</span></div>
+          <p class="muted">All seven seats, built around your business and handed over set up. You don’t build it. You just use it.</p>
+          <a class="btn btn-gold btn-block" href="/dfy-complete/">Get the complete team <span class="ar" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="alt">All prices are in US dollars (USD).</p>
+      <div class="ctable-wrap rv" role="region" aria-label="Compare the three offers" tabindex="0"><table class="ctable">
+        <caption class="sr">Compare the AI Marketing Team Challenge, DFY Social and DFY Complete</caption>
+        <thead><tr><th scope="col">Compare</th><th scope="col">The Challenge<span>US$47</span></th><th scope="col">DFY Social<span>US$497</span></th><th scope="col" class="feat">DFY Complete<span>US$2,997</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Format</th><td class="y">Five live days on Zoom, one 60-minute session a day</td><td class="y">Done for you</td><td class="y feat">Done for you</td></tr>
+          <tr><th scope="row">AI team members</th><td>Get to know all seven; set up your own starter team with the workbook</td><td class="y">Five: Strategist, Copywriter, Video copywriter, Publisher, Conversations &amp; DMs</td><td class="y feat">All seven, every seat filled</td></tr>
+          <tr><th scope="row">Runs on</th><td>Our AI Business Suite platform plus your existing social accounts, guided step by step</td><td class="y">Our AI Business Suite platform plus your existing social accounts, for up to 3 social channels of your choice</td><td class="y feat">Our AI Business Suite platform plus your existing social accounts</td></tr>
+          <tr><th scope="row">Onboarding</th><td>Join link and calendar invite emailed after checkout</td><td class="y">45-minute onboarding call</td><td class="y feat">60-minute strategy call</td></tr>
+          <tr><th scope="row">Handover</th><td>Replays of every session</td><td class="y">30-minute handover walkthrough recording</td><td class="y feat">60-minute live handover walkthrough, with recordings you keep</td></tr>
+          <tr><th scope="row">Time to handover</th><td>—</td><td class="y">Within 7 business days after onboarding</td><td class="y feat">Within 14 business days after onboarding</td></tr>
+          <tr><th scope="row">After handover</th><td>Prompt pack and a private community</td><td class="y">One round of revisions within 14 days</td><td class="y feat">30 days of email support and two rounds of revisions within 30 days</td></tr>
+          <tr><th scope="row">Terms</th><td class="y">30-day money-back guarantee, no questions asked</td><td class="y">If it isn’t set up as described, we rework it until it is, or refund</td><td class="y feat">If it isn’t set up as described, we rework it until it is, or refund</td></tr>
+        </tbody></table></div>
+      <p class="alt rv"><a href="/apply/">Apply</a> · You can also watch the <a href="https://coachstech.com/watch-build-your-ai-team" target="_blank" rel="noopener">Build Your AI Team workshop<span class="sr"> (opens in a new tab)</span></a>, or take part in the <a href="https://coachstech.com/challenge-registration-3346" target="_blank" rel="noopener">AI Business Challenge<span class="sr"> (opens in a new tab)</span></a>, on our partner site, coachstech.com.</p>
+    </div>
+  </section>
+
+  <section class="section rule" id="explained">
+    <div class="wrap">
+      <div class="head rv"><p class="kicker">Explained</p><h2>AI marketing teams, <em>in plain words.</em></h2></div>
+      <div class="explain">
+        <article class="explain-item rv"><h3>What is a done-for-you AI marketing team?</h3><p>A done-for-you AI marketing team is a set of seven AI team members, each with one marketing job, that AI Marketing Team sets up around your business and hands over ready to run. The seven seats are a strategist, a copywriter, a video copywriter, a publisher, an SEO and AEO specialist, a conversations and DMs handler, and an analyst. The strategist turns your offer and audience into a plan and briefs the others. The writers produce posts, emails, ads, page copy and short-form video scripts in your voice. The publisher gets finished content out on each channel on schedule. The conversations seat answers common questions in comments and direct messages and points warm leads to your next step. The analyst reports what is working. Done for you means the setup is our job: the roles, the tools and the links between them. Your job is to brief the team, review what it makes and decide what goes out under your name.</p></article>
+        <article class="explain-item rv d1"><h3>Which AI Marketing Team offer is right for me?</h3><p>AI Marketing Team has three offers, all priced in US dollars. The AI Marketing Team Challenge is US$47: five live days on Zoom, one 60-minute session a day, where you meet the seven AI team members and set up a starter team for your own business with a workbook, plus replays, a prompt pack and a private community, with a 30-day money-back guarantee. The DFY Social Media AI Marketing Team is US$497: we set up five team members (strategist, copywriter, video copywriter, publisher, and conversations and DMs) for up to three social channels, after a 45-minute onboarding call, and hand it over within 7 business days. The DFY Complete AI Marketing Team is US$2,997: all seven team members, a 60-minute strategy call, handover within 14 business days with a live walkthrough, and 30 days of email support. Start with the Challenge if you want to see the team working first, or apply if you want it built for you.</p></article>
+        <article class="explain-item rv"><h3>Who is a done-for-you AI marketing team for?</h3><p>A done-for-you AI marketing team is for people who sell their expertise and would rather spend their time serving clients than posting. That includes coaches who have an offer but no time to market it, consultants who win clients by showing up consistently, course creators who want their content and conversations handled, and small business owners who would rather not become marketers themselves. You do not need technical skills: AI Marketing Team does the building and the wiring, and you receive a team that is already set up, with a walkthrough on how to use it. It runs on the AI Business Suite platform plus your existing social accounts. It is not for anyone wanting a push-button business with zero involvement, and it is not for anyone looking for a guaranteed result. You stay the owner of the business and the decisions: you brief the team, look over what it produces and choose what is published under your name.</p></article>
+        <article class="explain-item rv d1"><h3>What happens after I apply for a done-for-you AI marketing team?</h3><p>Applying for a done-for-you AI marketing team takes a couple of minutes on the Apply page: you share a few details about your business, what you sell, who you serve and where your marketing is getting stuck. The team reads every application and checks whether the done-for-you service suits your business. If it looks like a fit, you are contacted to arrange a call, where you talk through what is involved and ask your questions. Once you go ahead, setup starts with an onboarding call: 45 minutes for DFY Social or a 60-minute strategy call for DFY Complete. The team is then built around your offer, audience and voice, and handed over within 7 business days for DFY Social or 14 business days for DFY Complete. If it is not set up as described, it is reworked until it is, or refunded. If you would rather talk first, you can book a 30-minute intro chat with Amal instead.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section rule" id="blog">
+    <div class="wrap">
+      <div class="head rv"><p class="kicker">From the blog</p><h2>AI marketing for coaches, <em>in plain words.</em></h2></div>
+      <div class="posts">
+        <a class="card post-card lift" href="/hub-preview/blog/ai-marketing-for-coaches/"><span class="date">3 min read</span><h3>AI marketing for coaches: where to start.</h3><p>A practical starting point for coaches who want AI to help with marketing: what to hand to AI first, what to keep, and how to avoid sounding like everyone else.</p><span class="link-arrow">Read it →</span></a>
+        <a class="card post-card lift" href="/hub-preview/blog/what-is-aeo/"><span class="date">3 min read</span><h3>What is AEO? Answer engine optimisation, explained for coaches.</h3><p>Answer engine optimisation (AEO) helps ChatGPT, Perplexity and Google’s AI answers find, trust and quote you. Here’s what it is and what coaches can do about it.</p><span class="link-arrow">Read it →</span></a>
+        <a class="card post-card lift" href="/hub-preview/blog/ai-social-posts-in-your-voice/"><span class="date">3 min read</span><h3>Can AI write social posts that sound like you?</h3><p>Yes, if you teach it your voice first. How coaches can get AI-written social posts that sound like them, not like a robot.</p><span class="link-arrow">Read it →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="faq">
+    <div class="wrap">
+      <div class="faq">
+      <div class="head rv"><p class="kicker">Questions</p><h2>Asked <em>often.</em></h2><p class="muted" style="margin-top:20px">Still unsure? <a href="/book/">Book a call</a> and ask us directly.</p></div>
+      <div class="rv d1">
+        <details open><summary>What exactly is an AI marketing team?</summary><div class="a"><p>A set of AI team members, each with one marketing job — strategy, copy, video scripts, publishing, search, conversations and analysis — set up to work together around your business.</p></div></details>
+        <details><summary>Do I need to be technical?</summary><div class="a"><p>No. We do the building and the wiring. You’re handed a team that’s set up, with a walkthrough on how to use it.</p></div></details>
+        <details><summary>What do I actually do after handover?</summary><div class="a"><p>You use it: brief the team, look over what it produces, and decide what goes out under your name.</p></div></details>
+        <details><summary>Will it sound like me?</summary><div class="a"><p>That’s the goal of the setup. The team is built around your offer, audience and voice. You stay in the loop to keep it on-brand.</p></div></details>
+        <details><summary>What does it cost?</summary><div class="a"><p>There are three offers, all in US dollars. The <a href="/challenge/">AI Marketing Team Challenge</a> is US$47. The <a href="/dfy-social/">DFY Social Media AI Marketing Team</a> is US$497. The <a href="/dfy-complete/">DFY Complete AI Marketing Team</a> is US$2,997. Each page sets out what’s included. You can also <a href="/apply/">apply</a> or <a href="/book/">book a call</a> if you’d like to talk through which is a fit.</p></div></details>
+        <details><summary>I’d rather learn to build it myself. Can I?</summary><div class="a"><p>Yes — that’s what the <a href="https://coachstech.com/watch-build-your-ai-team" target="_blank" rel="noopener">Build Your AI Team workshop<span class="sr"> (opens in a new tab)</span></a> and the <a href="https://coachstech.com/challenge-registration-3346" target="_blank" rel="noopener">AI Business Challenge<span class="sr"> (opens in a new tab)</span></a> are for.</p></div></details>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="cta-band rv"><p class="kicker" style="justify-content:center">Ready when you are</p><h2>Ready for your <em>AI marketing team?</em></h2><p>Tell us about your business, or talk it through on a call first.</p>
+        <div class="ctas"><a class="btn btn-gold btn-lg" href="/apply/">Apply <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost btn-lg" href="/book/">Book a call <span class="ar" aria-hidden="true">→</span></a></div></div>
+    </div>
+  </section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/hub-preview/"><img src="/assets/img/mark.svg" alt="" width="30" height="30">AI Marketing Team</a>
+        <p class="about">AI systems for coaches, consultants and course creators, from Amal J, also known as The AI Guy, at Coach’s Tech in Melbourne.</p>
+      </div>
+      <div><h4>Work with Amal</h4><ul>
+        <li><a href="/">AI Marketing Team (done for you)</a></li>
+        <li><a href="/hub-preview/programs/">All programs</a></li>
+        <li><a href="/apply/">Apply</a></li>
+        <li><a href="/book/">Book a call</a></li>
+      </ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/hub-preview/blog/">Blog</a></li>
+        <li><a href="/hub-preview/about/">About Amal</a></li>
+      </ul></div>
+      <div><h4>Follow</h4><ul>
+        <li>LinkedIn <span class="confirm">link to confirm</span></li>
+        <li>YouTube <span class="confirm">link to confirm</span></li>
+        <li>Facebook or Instagram <span class="confirm">link to confirm</span></li>
+      </ul></div>
+    </div>
+    <div class="base"><span>© <span data-year>2026</span> AI Marketing Team · aimarketing.team</span><span>Built in Melbourne.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
