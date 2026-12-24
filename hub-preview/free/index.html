@@ -143,41 +143,38 @@
     <div class="wrap center">
       <p class="kicker" style="justify-content:center">Free for coaches</p>
       <h1 style="margin:0 auto">Get a free AI helper for <em>one marketing job.</em></h1>
-      <p class="lead" style="margin:22px auto 0;max-width:680px">Answer two quick questions and I’ll send it to your inbox. It takes about a minute, and there’s nothing to buy.</p>
+      <p class="lead" style="margin:22px auto 0;max-width:680px">Pick one job and answer one quick question, and I’ll send it to your inbox. It takes about a minute, and there’s nothing to buy.</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:40px">
     <div class="wrap fz">
-      <div class="steps" aria-hidden="true"><span data-s="1" class="on">1 · You</span><span data-s="2">2 · Pick one</span><span data-s="3">3 · Send it</span></div>
+      <div class="steps" aria-hidden="true"><span data-s="1" class="on">1 · Pick one</span><span data-s="2">2 · Prompt or skill</span><span data-s="3">3 · Send it</span></div>
 
       <div class="pane on" id="p1" aria-live="polite">
-        <h2>Where are you with AI <em>right now?</em></h2>
-        <p class="sub">There’s no wrong answer. It just helps me send you the right thing.</p>
-        <div class="opts two">
-          <button class="opt main" type="button" data-level="beginner">
-            <span class="lbl">Most coaches start here</span>
-            <h3>I’m just starting</h3>
-            <p>I’ve hardly used ChatGPT or Claude, or I’m not sure where to begin.</p>
-            <p>You’ll get a <b>free prompt</b>: a message you copy and paste into ChatGPT or Claude. There’s nothing to install.</p>
-            <span class="go">Show me the prompts →</span>
-          </button>
-          <button class="opt" type="button" data-level="advanced">
-            <span class="lbl">Already using AI</span>
-            <h3>I use AI most weeks</h3>
-            <p>I’m comfortable in ChatGPT or Claude and want it to do more of the work.</p>
-            <p>You’ll get a <b>free Claude skill</b>: a file you add to Claude once, so it does that job whenever you ask.</p>
-            <span class="go">Show me the skills →</span>
-          </button>
-        </div>
+        <h2>Which job would you like <em>help with?</em></h2>
+        <p class="sub">Pick one to start. You can come back for the others.</p>
+        <div class="opts four" id="p1o"></div>
       </div>
 
       <div class="pane" id="p2" aria-live="polite">
-        <h2 id="p2h"></h2>
-        <p class="sub" id="p2s"></p>
-        <div class="opts" id="p2o"></div>
-        <p class="switch" id="p2x"></p>
-        <div class="center"><button class="back" type="button" data-to="1">← Back</button></div>
+        <h2>Do you know how to install <em>a Claude skill?</em></h2>
+        <p class="sub">A skill is a file you add to Claude once, so it does this job whenever you ask. A prompt is a message you copy and paste into ChatGPT or Claude, with nothing to install.</p>
+        <div class="opts two">
+          <button class="opt main" type="button" data-ai="no">
+            <span class="lbl">Most coaches pick this</span>
+            <h3>No, keep it simple</h3>
+            <p>You’ll get the <b>free prompt</b>. Copy it, paste it into ChatGPT or Claude, and answer the questions.</p>
+            <span class="go">Send me the prompt →</span>
+          </button>
+          <button class="opt" type="button" data-ai="yes">
+            <span class="lbl">Already using Claude</span>
+            <h3>Yes, I can add a skill</h3>
+            <p>You’ll get the <b>free Claude skill</b> version, so Claude does this job for you whenever you ask.</p>
+            <span class="go">Send me the skill →</span>
+          </button>
+        </div>
+        <div class="center"><button class="back" type="button" data-to="1">← Pick a different one</button></div>
       </div>
 
       <div class="pane" id="p3" aria-live="polite">
@@ -186,11 +183,11 @@
         <div class="frm">
           <p class="chosen">You picked: <b id="pick"></b></p>
           <!-- GHL form "AIMT Freebie sign-up (aimarketing.team/free)" (wI4e2NkFPTb6l8S44O3v) in "Amal | Coach's Tech".
-               Hidden fields freebie_level, freebie_choice, freebie_source are filled from the iframe's query string. -->
+               Hidden fields AI skill level (key freebie_level: yes/no), freebie_choice, freebie_source are filled from the iframe's query string. -->
           <div class="ghl-form" id="ghl-slot"></div>
         </div>
-        <p class="pvnote">Preview: this is the real GoHighLevel form. The email that sends the prompt is switched off until Amal checks it.</p>
-        <div class="center"><button class="back" type="button" data-to="2">← Pick a different one</button></div>
+        <p class="pvnote">Preview: this is the real GoHighLevel form. The emails are switched off until Amal checks them, and the skill files wait on his OK.</p>
+        <div class="center"><button class="back" type="button" data-to="2">← Back</button></div>
       </div>
 
       <div class="pane" id="p4" aria-live="polite">
@@ -206,10 +203,10 @@
       </div>
     </div>
   </section>
-<script id="fz-data" type="application/json">{"beginner": [{"id": "say-it", "tag": "clicked-prompt-1-say-it", "name": "Say it, post it", "what": "Talk about your week out loud and get a post that still sounds like you.", "text": "Help me turn something I say into a social media post that still sounds like me. I'm a coach and I'm not techy, so keep everything simple.\n\nFirst, ask me to tell you about one thing that happened this week that stuck with me. Ask me why it stuck with me, too. Tell me it can be messy. Then stop and wait for my answer. If I only give you a line or two, ask me one question to get a bit more, and wait again before you write.\n\nOnce I've answered, write one post from it:\n- Start with my most honest or surprising sentence, close to how I said it.\n- Say what happened, then make the point once.\n- End with a question people can answer in a few words.\n- Keep at least three of my phrases exactly as I said them, even the odd ones.\n- Keep it under 150 words, in short paragraphs, and no longer than what I told you.\n- Don't add facts, feelings, numbers or results that I didn't give you. If something is missing, write [ADD: what's missing].\n- Take out names and details that would show who a client, friend or family member is.\n- Leave out sales pitches, hashtags, and phrases like \"game-changer\", \"unlock\", \"dive in\" and \"here's the thing\", unless I said them.\n\nAfter the post, ask me to read it out loud and tell you any line I'd never say. When I do, fix only that line."}, {"id": "week", "tag": "clicked-prompt-2-week", "name": "Your week in posts", "what": "Answer a few easy questions and get a whole week of posts in one go.", "text": "Help me write my social media posts for the week from things that really happened to me. I'm a coach and I'm not techy, so keep everything simple.\n\nAsk me these questions one at a time. Wait for my answer before you ask the next one. I can say \"skip\" to any of them.\n1. Who do you coach, and what do you help them with?\n2. What two or three things happened this week that made you smile, wince or think?\n3. What did a client ask you, and what did you tell them?\n4. What do you wish more people understood about what you do, and why?\n5. What did you get wrong or change your mind about lately?\n6. Is there anything you'd like to invite people to? If so, what date is it, and how do people join?\n7. What day and date should your first post go out?\n\nThen write up to seven posts, one for each day. Choose from: a story, a tip, a question for my readers, a common mistake, a look behind the scenes, something I believe, and one invitation.\n- Use each thing I tell you in one post only. If I've only given you enough for four good posts, write four and tell me.\n- Keep each post under 150 words, use my own phrases, and start each one differently.\n- Teach only what I told you. Don't add facts, advice, numbers or results. If something is missing, write [ADD: what's missing].\n- Never name a client or give details that would show who they are.\n- Put the invitation at least two days before the event. Leave it out if I didn't give you one.\n- Leave out hashtags and phrases like \"game-changer\", \"unlock\", \"dive in\" and \"here's the thing\".\n\nGive each post a heading with the day. At the end, list any gaps I need to fill in, and remind me to change at least one line in each post so it sounds like me."}, {"id": "follow-up", "tag": "clicked-prompt-3-follow-up", "name": "The kind follow-up", "what": "A short, kind message for someone who went quiet on you.", "text": "Help me write a short, kind message to someone who went quiet on me. I'm a coach and I'm not techy, so keep everything simple.\n\nAsk me these questions one at a time. Wait for my answer before you ask the next one.\n1. Who are they, and how do you know each other? A first name is enough.\n2. What did you last talk about, and what did they say?\n3. When was that, and have you followed up since? If so, how many times?\n4. What would you like to happen next, and are you sending an email, a text or a direct message?\n\nBefore you write anything, check these:\n- If they said no or asked me to stop, or I've already followed up twice with no reply, tell me kindly to leave it, and don't write a message.\n- If they're going through something hard, like illness or a loss, write a short caring note that asks for nothing.\n- If we spoke less than three days ago, write the message and tell me which day to send it.\n\nThen write one message:\n- Under 60 words, or under 40 for a text or direct message.\n- Start with them and what they told me, not with me.\n- Ask one small question they can answer in a word or two, unless it's a caring note.\n- Make \"not now\" an easy answer.\n- Leave out guilt, pressure, made-up deadlines, and phrases like \"just checking in\", \"just following up\" and \"circling back\".\n- Don't add anything I didn't tell you. If something is missing, write [ADD: what's missing].\n\nIf it's an email, add a short, plain subject line. If I haven't followed up before, also give me one last, shorter message to send at least a week later if they don't reply. Don't give me one if I've already followed up once, or if it's a caring note. Then ask if I'd like to do another person."}, {"id": "offer", "tag": "clicked-prompt-4-offer", "name": "One clear offer", "what": "Pick one offer and say it in one sentence, with a starting price from your own hours.", "text": "Help me choose one clear offer and say it in one sentence. I'm a coach and I'm not techy, so keep everything simple and leave out business jargon.\n\nAsk me these questions one at a time. Wait for my answer before you ask the next one. If I don't know, give me one easy example and let me try once more, then move on. Never use your example as my answer.\n1. What do you sell now, or what could you sell? Which one would you happily do every week?\n2. Think of a client you loved helping. What was going on for them, what did they say about it, and what changed?\n3. Who doesn't this suit? Think of someone it wasn't right for.\n4. What do you do with a client, from the first step to the last, and how long does it take?\n5. How many hours does one client take you in total, with prep? How much do you need to earn an hour? What does each client cost you, and in which currency?\n\nThen pick the one offer that I've already helped a real person with and would happily do every week. Tell me why in a sentence, and tell me the other ideas are saved for later.\n\nWrite it up in under 250 words:\n- A plain name for the offer\n- One sentence I can say out loud, under 30 words: \"I help [who] go from [where they are now] to [where they want to be], by [how].\"\n- Who it's for, and who it isn't for\n- The problem, in my client's own words\n- The steps, only from what I told you\n- What's included\n\nThen, separately and for my eyes only, work out a starting price:\n- The least I should accept is my hours x my hourly amount, plus my costs.\n- The price to try first is 1.5 times that, worked out before rounding.\nRound both up to the nearest 50 and show me the sum. Tell me it's a starting point from my own time and not a market rate, and remind me to check if I need to add tax.\n\nDon't promise income, jobs or health results. Don't make up numbers, steps, quotes or client stories. If something is missing, write [CHECK: what's missing].\n\nFinish by asking me to say the sentence out loud to five people who fit, then come back and tell you what confused them."}], "advanced": [{"id": "advanced-skill", "name": "Your advanced Claude skill", "what": "This spot is kept open until you choose which skill goes here.", "text": null}]}</script>
+<script id="fz-data" type="application/json">{"list": [{"id": "say-it", "skill": "Voice note to post", "name": "Say it, post it", "what": "Talk about your week out loud and get a post that still sounds like you.", "text": "Help me turn something I say into a social media post that still sounds like me. I'm a coach and I'm not techy, so keep everything simple.\n\nFirst, ask me to tell you about one thing that happened this week that stuck with me. Ask me why it stuck with me, too. Tell me it can be messy. Then stop and wait for my answer. If I only give you a line or two, ask me one question to get a bit more, and wait again before you write.\n\nOnce I've answered, write one post from it:\n- Start with my most honest or surprising sentence, close to how I said it.\n- Say what happened, then make the point once.\n- End with a question people can answer in a few words.\n- Keep at least three of my phrases exactly as I said them, even the odd ones.\n- Keep it under 150 words, in short paragraphs, and no longer than what I told you.\n- Don't add facts, feelings, numbers or results that I didn't give you. If something is missing, write [ADD: what's missing].\n- Take out names and details that would show who a client, friend or family member is.\n- Leave out sales pitches, hashtags, and phrases like \"game-changer\", \"unlock\", \"dive in\" and \"here's the thing\", unless I said them.\n\nAfter the post, ask me to read it out loud and tell you any line I'd never say. When I do, fix only that line."}, {"id": "week", "skill": "Week of posts", "name": "Your week in posts", "what": "Answer a few easy questions and get a whole week of posts in one go.", "text": "Help me write my social media posts for the week from things that really happened to me. I'm a coach and I'm not techy, so keep everything simple.\n\nAsk me these questions one at a time. Wait for my answer before you ask the next one. I can say \"skip\" to any of them.\n1. Who do you coach, and what do you help them with?\n2. What two or three things happened this week that made you smile, wince or think?\n3. What did a client ask you, and what did you tell them?\n4. What do you wish more people understood about what you do, and why?\n5. What did you get wrong or change your mind about lately?\n6. Is there anything you'd like to invite people to? If so, what date is it, and how do people join?\n7. What day and date should your first post go out?\n\nThen write up to seven posts, one for each day. Choose from: a story, a tip, a question for my readers, a common mistake, a look behind the scenes, something I believe, and one invitation.\n- Use each thing I tell you in one post only. If I've only given you enough for four good posts, write four and tell me.\n- Keep each post under 150 words, use my own phrases, and start each one differently.\n- Teach only what I told you. Don't add facts, advice, numbers or results. If something is missing, write [ADD: what's missing].\n- Never name a client or give details that would show who they are.\n- Put the invitation at least two days before the event. Leave it out if I didn't give you one.\n- Leave out hashtags and phrases like \"game-changer\", \"unlock\", \"dive in\" and \"here's the thing\".\n\nGive each post a heading with the day. At the end, list any gaps I need to fill in, and remind me to change at least one line in each post so it sounds like me."}, {"id": "follow-up", "skill": "Follow-up writer", "name": "The kind follow-up", "what": "A short, kind message for someone who went quiet on you.", "text": "Help me write a short, kind message to someone who went quiet on me. I'm a coach and I'm not techy, so keep everything simple.\n\nAsk me these questions one at a time. Wait for my answer before you ask the next one.\n1. Who are they, and how do you know each other? A first name is enough.\n2. What did you last talk about, and what did they say?\n3. When was that, and have you followed up since? If so, how many times?\n4. What would you like to happen next, and are you sending an email, a text or a direct message?\n\nBefore you write anything, check these:\n- If they said no or asked me to stop, or I've already followed up twice with no reply, tell me kindly to leave it, and don't write a message.\n- If they're going through something hard, like illness or a loss, write a short caring note that asks for nothing.\n- If we spoke less than three days ago, write the message and tell me which day to send it.\n\nThen write one message:\n- Under 60 words, or under 40 for a text or direct message.\n- Start with them and what they told me, not with me.\n- Ask one small question they can answer in a word or two, unless it's a caring note.\n- Make \"not now\" an easy answer.\n- Leave out guilt, pressure, made-up deadlines, and phrases like \"just checking in\", \"just following up\" and \"circling back\".\n- Don't add anything I didn't tell you. If something is missing, write [ADD: what's missing].\n\nIf it's an email, add a short, plain subject line. If I haven't followed up before, also give me one last, shorter message to send at least a week later if they don't reply. Don't give me one if I've already followed up once, or if it's a caring note. Then ask if I'd like to do another person."}, {"id": "offer", "skill": "One-offer builder", "name": "One clear offer", "what": "Pick one offer and say it in one sentence, with a starting price from your own hours.", "text": "Help me choose one clear offer and say it in one sentence. I'm a coach and I'm not techy, so keep everything simple and leave out business jargon.\n\nAsk me these questions one at a time. Wait for my answer before you ask the next one. If I don't know, give me one easy example and let me try once more, then move on. Never use your example as my answer.\n1. What do you sell now, or what could you sell? Which one would you happily do every week?\n2. Think of a client you loved helping. What was going on for them, what did they say about it, and what changed?\n3. Who doesn't this suit? Think of someone it wasn't right for.\n4. What do you do with a client, from the first step to the last, and how long does it take?\n5. How many hours does one client take you in total, with prep? How much do you need to earn an hour? What does each client cost you, and in which currency?\n\nThen pick the one offer that I've already helped a real person with and would happily do every week. Tell me why in a sentence, and tell me the other ideas are saved for later.\n\nWrite it up in under 250 words:\n- A plain name for the offer\n- One sentence I can say out loud, under 30 words: \"I help [who] go from [where they are now] to [where they want to be], by [how].\"\n- Who it's for, and who it isn't for\n- The problem, in my client's own words\n- The steps, only from what I told you\n- What's included\n\nThen, separately and for my eyes only, work out a starting price:\n- The least I should accept is my hours x my hourly amount, plus my costs.\n- The price to try first is 1.5 times that, worked out before rounding.\nRound both up to the nearest 50 and show me the sum. Tell me it's a starting point from my own time and not a market rate, and remind me to check if I need to add tax.\n\nDon't promise income, jobs or health results. Don't make up numbers, steps, quotes or client stories. If something is missing, write [CHECK: what's missing].\n\nFinish by asking me to say the sentence out loud to five people who fit, then come back and tell you what confused them."}], "approved": false}</script>
 <script>
 (function(){
-var D=JSON.parse(document.getElementById('fz-data').textContent),st={level:null,pick:null};
+var D=JSON.parse(document.getElementById('fz-data').textContent),SK=D.approved,st={ai:null,pick:null};D=D.list;
 var src=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9-]/gi,'').slice(0,30);
 function $(i){return document.getElementById(i)}
 function show(n){for(var i=1;i<=4;i++){$('p'+i).classList.toggle('on',i===n)}
@@ -217,37 +214,32 @@ function show(n){for(var i=1;i<=4;i++){$('p'+i).classList.toggle('on',i===n)}
  window.scrollTo({top:document.querySelector('.fz').offsetTop-100,behavior:'smooth'});}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function level(l){st.level=l;var b=l==='beginner',list=D[l],o=$('p2o');
- $('p2h').innerHTML=b?'Which job would you like <em>help with?</em>':'Your free <em>Claude skill</em>';
- $('p2s').textContent=b?'Pick one to start. You can come back for the others.':'You add it to Claude once, then just ask Claude to use it.';
- o.className='opts '+(b?'four':'one');o.innerHTML='';
- list.forEach(function(c,i){var btn=el('button','opt'+(b&&i===0?' main':''));btn.type='button';
-  btn.innerHTML=(b&&i===0?'<span class="lbl">Easiest to start</span>':(b?'':'<span class="lbl">Claude skill <span class="confirm">to confirm</span></span>'))+'<h3>'+esc(c.name)+'</h3><p>'+esc(c.what)+'</p><span class="go">Choose this →</span>';
-  btn.onclick=function(){pick(c)};o.appendChild(btn)});
- $('p2x').innerHTML=b?'Already use AI most weeks? <button type="button" data-l="advanced">See the Claude skills</button>':'Rather start simple? <button type="button" data-l="beginner">See the free prompts</button>';
- $('p2x').querySelector('button').onclick=function(){level(this.dataset.l)};
- show(2)}
+D.forEach(function(c,i){var btn=el('button','opt'+(i===0?' main':''));btn.type='button';
+ btn.innerHTML=(i===0?'<span class="lbl">Easiest to start</span>':'')+'<h3>'+esc(c.name)+'</h3><p>'+esc(c.what)+'</p><span class="go">Choose this →</span>';
+ btn.onclick=function(){st.pick=c;show(2)};$('p1o').appendChild(btn)});
 var FID='wI4e2NkFPTb6l8S44O3v';
-function pick(c){st.pick=c;$('pick').textContent=c.name+(st.level==='beginner'?' (free prompt)':' (free Claude skill)');
- var q='freebie_level='+encodeURIComponent(st.level)+'&freebie_choice='+encodeURIComponent(c.id)+'&freebie_source='+encodeURIComponent(src);
- var slot=$('ghl-slot');slot.innerHTML='';var f=document.createElement('iframe');
- f.src='https://link.coachstech.com/widget/form/'+FID+'?'+q;f.id='inline-'+FID;f.title='Send me my free '+(st.level==='beginner'?'prompt':'skill');
+function pick(ai){st.ai=ai;var c=st.pick,sk=ai==='yes';$('pick').textContent=c.name+(sk?' (free Claude skill)':' (free prompt)');
+ var q='freebie_level='+encodeURIComponent(ai)+'&freebie_choice='+encodeURIComponent(c.id)+'&freebie_source='+encodeURIComponent(src);
+ var slot=$('ghl-slot');slot.innerHTML='';st.shown=0;var f=document.createElement('iframe');
+ f.src='https://link.coachstech.com/widget/form/'+FID+'?'+q;f.id='inline-'+FID;f.title='Send me my free '+(sk?'skill':'prompt');
  var d={layout:"{'id':'INLINE'}",triggerType:'alwaysShow',triggerValue:'',activationType:'alwaysActivated',activationValue:'',deactivationType:'neverDeactivate',deactivationValue:'',formName:'AIMT Freebie sign-up (aimarketing.team/free)',height:'560',layoutIframeId:'inline-'+FID,formId:FID};
  for(var k in d)f.dataset[k]=d[k];slot.appendChild(f);
  if(!window.__fe){window.__fe=1;var sc=document.createElement('script');sc.src='https://link.coachstech.com/js/form_embed.js';sc.async=true;document.body.appendChild(sc)}
  show(3)}
 window.addEventListener('message',function(e){if(!/coachstech\.com$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;var m=e.data;if(Array.isArray(m)&&m[0]==='set-sticky-contacts'&&st.pick){done()}});
-document.querySelectorAll('[data-level]').forEach(function(b){b.onclick=function(){level(b.dataset.level)}});
+document.querySelectorAll('[data-ai]').forEach(function(b){b.onclick=function(){pick(b.dataset.ai)}});
 document.querySelectorAll('[data-to]').forEach(function(b){b.onclick=function(){show(+b.dataset.to)}});
 function done(){if(st.shown)return;st.shown=1;
- var c=st.pick,b=$('g-body');b.innerHTML='';
- if(c.text){$('g-sub').textContent='I’ve sent “'+c.name+'” to your inbox. You can also copy it right here.';
+ var c=st.pick,b=$('g-body'),sk=st.ai==='yes';b.innerHTML='';
+ if(sk&&SK){$('g-sub').textContent='I’ve sent the “'+c.skill+'” Claude skill to your inbox.';
+  b.appendChild(el('ol','','<li>Open the email and download the skill file.</li><li>In Claude, open <b>Settings</b>, then <b>Capabilities</b>, and upload it under <b>Skills</b>.</li><li>Ask Claude to use it. That’s it.</li>'));}
+ else{
+  if(sk){b.appendChild(el('div','soon','<b>Preview, waiting on Amal’s OK:</b> the “'+esc(c.skill)+'” Claude skill goes here once Amal says it can be given away. Until then, people who answer yes get the prompt below.'))}
+  $('g-sub').textContent='I’ve sent “'+c.name+'” to your inbox. You can also copy it right here.';
   b.appendChild(el('ol','','<li>Tap <b>Copy</b>.</li><li>Open ChatGPT or Claude and paste it in. The free versions are fine.</li><li>Answer the questions. Messy answers are fine.</li>'));
   var box=el('div','promptbox'),pre=el('pre');pre.textContent=c.text;var cp=el('button','btn btn-gold btn-sm copy','Copy');cp.type='button';
   cp.onclick=function(){navigator.clipboard.writeText(c.text).then(function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy'},2000)})};
   box.appendChild(cp);box.appendChild(pre);b.appendChild(box)}
- else{$('g-sub').textContent='Thanks. I’ll email your free Claude skill to you.';
-  b.appendChild(el('div','soon','<b>To confirm:</b> this spot waits on your choice of skill. Once it’s ready, people will get a download link and three steps here: download the file, add it in Claude’s settings, then ask Claude to use it.'))}
  show(4)}
 })();
 </script>

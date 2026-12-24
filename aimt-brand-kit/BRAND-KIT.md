@@ -169,8 +169,8 @@ Class names match the live CSS. Copy the `aimt-components` style block from `bra
 | Offer | Price | What it is | Terms (quote word for word) |
 |---|---|---|---|
 | **AI Marketing Team Challenge** | US$47 (USD) | Five live days on Zoom, one 60-minute session a day. Workbook, replays, the AI team prompt pack and a private community | 30-day money-back guarantee, no questions asked. |
-| **DFY Social Media AI Marketing Team** | US$497 (USD), one payment | Five seats, up to 3 social channels. 45-minute onboarding call, handover within 7 business days after it, a 30-minute walkthrough recording, one round of revisions within 14 days | If it isn't set up as described, we rework it until it is, or refund. |
-| **DFY Complete AI Marketing Team** | US$2,997 (USD), one payment | All seven seats. 60-minute strategy call, handover within 14 business days after it, a 60-minute live walkthrough with recordings, 30 days of email support, two rounds of revisions within 30 days | If it isn't set up as described, we rework it until it is, or refund. |
+| **DFY Social Media AI Marketing Team** | No public price: contact Amal | Five seats, up to 3 social channels. 45-minute onboarding call, handover within 7 business days after it, a 30-minute walkthrough recording, one round of revisions within 14 days | If it isn't set up as described, we rework it until it is, or refund. |
+| **DFY Complete AI Marketing Team** | No public price: contact Amal | All seven seats. 60-minute strategy call, handover within 14 business days after it, a 60-minute live walkthrough with recordings, 30 days of email support, two rounds of revisions within 30 days | If it isn't set up as described, we rework it until it is, or refund. |
 
 The Challenge has no published start date. Say: "Next round dates are emailed after you join." Check the live pages before quoting any price.
 
@@ -180,7 +180,7 @@ The Challenge has no published start date. Say: "Next round dates are emailed af
 |---|---|
 | Say what happens, in order: "We build it. We hand it over." | "Unlock explosive growth with our revolutionary AI!" |
 | Say who it isn't for: "Anyone looking for a guaranteed result" | Promise results, revenue or time saved |
-| Give the price with its currency: US$497 (USD) | Invent discounts, deadlines, spots left or start dates |
+| Give the Challenge price with its currency: US$47 (USD); for the DFY teams say “contact Amal” | Invent discounts, deadlines, spots left or start dates |
 | Keep the client in charge: "You brief it, review it and use it" | Describe a push-button business that runs without them |
 | Leave proof out unless a person supplies real, approved proof | Invent testimonials, client names, logos or numbers |
 | Use sentence case and full stops | Exclamation marks, capitals for whole sentences, emoji in email |
