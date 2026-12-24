@@ -55,6 +55,11 @@
 .page-hero{padding:clamp(120px,14vw,180px) 0 clamp(32px,5vw,64px)}
 .page-hero h1{max-width:900px}
 .page-hero .lead{max-width:720px}
+.freebar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:8px 16px;background:linear-gradient(135deg,#F3E2B0,#D9B56B 55%,#B8903F);color:#120E06;font:600 .9rem/1.3 var(--sans);text-decoration:none;text-align:center}
+.freebar:hover{color:#000}
+.freebar .go{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.freebar .lg{display:inline}
+@media (max-width:640px){.freebar .lg{display:none}}
 
 .explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,72px)}
 @media (max-width:900px){.explain{grid-template-columns:1fr}}
@@ -96,6 +101,7 @@
 <div class="pv-bar">Preview for Amal only. Hidden from search and not linked from the live site. Items marked “to confirm” need your OK.</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
+  <a class="freebar" href="/hub-preview/free/"><span>Free for coaches<span class="lg">: a ready-to-use AI prompt for one marketing job</span>.</span><span class="go">Get yours free →</span></a>
   <div class="wrap bar">
     <a class="brand" href="/hub-preview/" aria-label="AI Marketing Team, home"><img src="/assets/img/mark.svg" alt="" width="30" height="30">AI Marketing Team</a>
     <nav class="nav" aria-label="Primary">
@@ -132,8 +138,8 @@
         <h1 class="rv d1">The marketing department you never had to <em class="foil">hire.</em></h1>
         <p class="lead rv d2">We set up your entire AI marketing team (strategist, writers, publisher, search specialist, conversation handler and analyst) and hand it over ready to run. You don’t build it. You just use it.</p>
         <div class="ctas rv d3">
-          <a class="btn btn-gold btn-lg" href="/apply/">Apply <span class="ar" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href="/book/">Book a call <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold btn-lg" href="/hub-preview/free/">Get a free prompt <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="/apply/">Apply <span class="ar" aria-hidden="true">→</span></a>
         </div>
         <div class="trust rv d3">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Built around your voice</span>
