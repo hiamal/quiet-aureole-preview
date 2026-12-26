@@ -22,6 +22,10 @@ The team runs on the AI Business Suite platform plus the client's existing socia
 
 DFY offers: if it isn't set up as described, it is reworked until it is, or refunded.
 
+## Free for coaches
+
+- [Free AI prompts and Claude skills](https://aimarketing.team/free/): pick one marketing job (a post from a voice note, a week of posts, a kind follow-up, or one clear offer) and get a free copy-and-paste prompt or an installable Claude skill by email.
+
 ## Who it is for
 
 - Coaches with an offer and no time to market it
